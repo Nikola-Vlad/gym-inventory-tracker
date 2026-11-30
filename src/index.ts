@@ -1,35 +1,59 @@
-import type { StockItem, Quality } from './equipment.js'
+import type { StockItem, Quality } from './equipment.js';
 
 const barbell: StockItem = {
-    title: 'barbell',
+    title: 'Barbell',
     id: 1,
-    quality: 'good', 
+    quality: 'Good', 
     quantity: 21,
-    category: 'equipment',
+    category: 'Equipment',
     minQuantity: 20
 };
 
 const treadmill: StockItem = {
-    title: 'treadmill',
+    title: 'Treadmill',
     id: 2,
-    quality: 'broken',
+    quality: 'Broken',
     quantity: 5,
-    category: 'equipment',
+    category: 'Equipment',
     minQuantity: 3
 }
 
 const kettlebell: StockItem = {
-    title: 'kettlebell',
+    title: 'Kettlebell',
     id: 3,
-    quality: 'good',
+    quality: 'Good',
     quantity: 6,
-    category: 'equipment',
+    category: 'Equipment',
     minQuantity: 5,
 }
 
-const stock: StockItem[] = [barbell,kettlebell];
+const gymTankTop: StockItem = {
+    title: 'Stringer tank top',
+    id: 4,
+    quantity: 10,
+    category: 'Apparel',
+    minQuantity: 20,
+    size: 'XL',
+    color: 'Black',
+}
 
-const addEquipment = (equipment: StockItem): StockItem[] => {
+const proteinBar: StockItem = {
+    title: 'Beast mode bar',
+    id: 5,
+    quantity: 1,
+    category: 'Nutrition',
+    minQuantity: 10,
+
+    calories: 204,
+    protein: 30,
+    carbs: 12,
+    fat: 4,
+}
+
+const stock: StockItem[] = [barbell,kettlebell,proteinBar,treadmill,gymTankTop];
+
+
+const addStock = (equipment: StockItem): StockItem[] => {
     stock.push(equipment);
     return stock;
 }
@@ -39,23 +63,23 @@ const filterByQuality = (quality: Quality): StockItem[] => {
 }
 
 const lowStockFilter = (): StockItem[] => {
-    return stock.filter(item => item.quantity <= item.minQuantity)
+    return stock.filter(item => item.quantity <= item.minQuantity);
 }
 
 const lowStockAlert = (): void => {
     const lowStock = lowStockFilter();
 
     if(lowStock.length === 0) {
-        console.log('All stock levels are fine.')
+        console.log('All stock levels are fine.');
     } else {
         lowStock.forEach(item => {
-            console.log(`Low stock: ${item.title} (${item.quantity}/min ${item.minQuantity})`)
+            console.log(`Low stock: ${item.title} (${item.quantity}/min ${item.minQuantity})`);
         })
     }
 }
 
 const findItemById = (id: number): StockItem | undefined => {
-    return stock.find(item => item.id === id)
+    return stock.find(item => item.id === id);
 }
 
 const updateQuantity = (id: number, newQuantity: number): void => {
@@ -72,6 +96,7 @@ const updateQuantity = (id: number, newQuantity: number): void => {
    }
 
    item.quantity = newQuantity;
+   console.log(`${item.title}'s quantity has been updated to ${newQuantity}!`);
 }
 
 const removeItem = (id: number): void => {
@@ -87,11 +112,16 @@ const removeItem = (id: number): void => {
     console.log(`Item: ${itemBeingRemoved?.title} has been removed.`);
 }
 
-// console.log(addEquipment(treadmill));
-// console.log(filterByQuality('good'));
+const sortByQuantity = (): StockItem[] => {
+    const stockCopy = [...stock];
+
+    return stockCopy.sort((a,b) => a.quantity - b.quantity)
+}
+
+// console.log(addEquipment(gymTankTop));
 // console.log(lowStockFilter());
 // console.log(findItemById(3)?.title);
-// updateQuantity(3, 2);
+// updateQuantity(5, 99);
 // lowStockAlert();
-// removeItem(3);
-console.log(stock)
+// removeItem();
+console.table(stock)

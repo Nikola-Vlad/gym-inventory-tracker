@@ -1,7 +1,7 @@
 export interface StockItem {
     title: string;
     id: number;
-    quality: Quality;
+    quality?: Quality;
     quantity: number;
     category: Category;
     minQuantity: number;
@@ -11,10 +11,11 @@ export interface StockItem {
     carbs?: number;
     fat?: number;
 
-    size?: string;
-    color?: string;
+    size?: Size;
+    color?: Color;
 }
 
-export type Quality = 'good' | 'needs repair' | 'broken';
-export type Category = 'equipment' | 'apparel' | 'nutrition';
-
+export type Quality = 'Good' | 'Needs repair' | 'Broken';
+export type Category = 'Equipment' | 'Apparel' | 'Nutrition';
+export type Size = 'XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL';
+export type Color = 'Black' | 'Green' | 'White' | 'Purple' | 'Yellow';
