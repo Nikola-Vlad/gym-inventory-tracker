@@ -1,4 +1,4 @@
-import type { StockItem, Quality } from './equipment.js';
+import type { StockItem, Quality, Category } from './equipment.js';
 
 const barbell: StockItem = {
     title: 'Barbell',
@@ -68,6 +68,10 @@ const filterByQuality = (quality: Quality): StockItem[] => {
     return stock.filter(item => item.quality === quality);
 }
 
+const filterByCategory = (category: Category): StockItem[] => {
+    return stock.filter(item => item.category === category)
+}
+
 const lowStockFilter = (): StockItem[] => {
     return stock.filter(item => item.quantity <= item.minQuantity);
 }
@@ -86,6 +90,10 @@ const lowStockAlert = (): void => {
 
 const findItemById = (id: number): StockItem | undefined => {
     return stock.find(item => item.id === id);
+}
+
+const findItemByTitle = (title: string): StockItem | undefined => {
+    return stock.find(item => item.title === title);
 }
 
 const updateQuantity = (id: number, newQuantity: number): void => {
@@ -130,10 +138,13 @@ const totalStockValue = (): number => {
 }
 
 
+
 // console.log(addEquipment(gymTankTop));
 // console.log(lowStockFilter());
 // console.log(findItemById(3)?.title);
 // updateQuantity(5, 99);
 // lowStockAlert();
 // removeItem();
-console.log(totalStockValue())
+// console.log(totalStockValue())
+// console.log(filterByCategory('Nutrition'));
+console.log(findItemByTitle('Barbell'))
