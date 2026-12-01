@@ -5,6 +5,7 @@ export interface StockItem {
     quantity: number;
     category: Category;
     minQuantity: number;
+    price: number;
 
     calories?: number;
     protein?: number;
