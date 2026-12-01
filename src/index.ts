@@ -6,7 +6,8 @@ const barbell: StockItem = {
     quality: 'Good', 
     quantity: 21,
     category: 'Equipment',
-    minQuantity: 20
+    minQuantity: 20,
+    price: 36.45,
 };
 
 const treadmill: StockItem = {
@@ -15,7 +16,8 @@ const treadmill: StockItem = {
     quality: 'Broken',
     quantity: 5,
     category: 'Equipment',
-    minQuantity: 3
+    minQuantity: 3,
+    price: 400.00,
 }
 
 const kettlebell: StockItem = {
@@ -25,6 +27,7 @@ const kettlebell: StockItem = {
     quantity: 6,
     category: 'Equipment',
     minQuantity: 5,
+    price: 81.00,
 }
 
 const gymTankTop: StockItem = {
@@ -33,6 +36,8 @@ const gymTankTop: StockItem = {
     quantity: 10,
     category: 'Apparel',
     minQuantity: 20,
+    price: 35.00,
+
     size: 'XL',
     color: 'Black',
 }
@@ -43,6 +48,7 @@ const proteinBar: StockItem = {
     quantity: 1,
     category: 'Nutrition',
     minQuantity: 10,
+    price: 2.40,
 
     calories: 204,
     protein: 30,
@@ -118,10 +124,16 @@ const sortByQuantity = (): StockItem[] => {
     return stockCopy.sort((a,b) => a.quantity - b.quantity)
 }
 
+const totalStockValue = (): number => {
+    const totalSum = stock.reduce((acc,item) => acc + (item.price * item.quantity), 0)
+    return Number(totalSum.toFixed(2));
+}
+
+
 // console.log(addEquipment(gymTankTop));
 // console.log(lowStockFilter());
 // console.log(findItemById(3)?.title);
 // updateQuantity(5, 99);
 // lowStockAlert();
 // removeItem();
-console.table(stock)
+console.log(totalStockValue())
