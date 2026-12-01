@@ -103,3 +103,30 @@ Returns the stock sorted by quantity, smallest first.
     console.table(sortByQuantity());
 
 **Result:** items with the lowest quantity are at the top, so it's easy to see what needs restocking.
+
+
+## Total Stock Value
+
+Calculates how much all the stock in the warehouse is worth.
+
+### How it works
+
+- Each item now has a required `price` (a number, written with a dot like `2.40`).
+- `totalStockValue()` goes through every item in the stock array.
+- For each item it multiplies `price × quantity`, then adds everything together.
+- The result is rounded to 2 decimals so it is always a clean money value.
+
+### Returns
+
+A `number`, the total value of the whole stock.
+
+### Example
+
+```ts
+console.log(totalStockValue()); // 3603.85
+```
+
+### Notes
+
+- The total changes when you add or remove items, or update a quantity.
+- Uses `.reduce` to keep a running total while looping through the array.
