@@ -84,3 +84,22 @@ Removes an item from the stock, for example when it is sold out for good or no l
 
 ### Example
 - `removeItem(3)` removes the item with id 3 and prints its title.
+
+## Sort items
+
+**Function:** `sortByQuantity()`
+
+Returns the stock sorted by quantity, smallest first.
+
+**How it works:**
+- Makes a copy of the `stock` array with the spread operator (`[...stock]`)
+- Sorts the copy with `.sort()`, comparing `a.quantity - b.quantity`
+- Returns the sorted copy
+
+**Important:** the original `stock` array is not changed, because `.sort()` is used on a copy.
+
+**Example:**
+
+    console.table(sortByQuantity());
+
+**Result:** items with the lowest quantity are at the top, so it's easy to see what needs restocking.
